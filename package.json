@@ -1,0 +1,19 @@
+{
+  "name": "couchcall",
+  "version": "1.0.0",
+  "description": "Couchcall: cozy 3D meeting room with WebRTC video, background removal and shared charts",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js",
+    "test:charts": "node test/charts-basic.js && node test/charts-explore.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "nodemailer": "^6.9.14"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}

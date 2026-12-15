@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: couchcall
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET
+        generateValue: true
+      - key: BASE_URL
+        sync: false
+      - key: SMTP_URL
+        sync: false
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_USERNAME
+        sync: false
+      - key: TURN_CREDENTIAL
+        sync: false

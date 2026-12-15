@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sign in | Couchcall</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Manrope:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"><script src="/theme.js"></script></head><body><div class="deco d-hib"></div><div class="deco d-leaf"></div>
+<header class="nav"><a href="/">Home</a><span class="sp"></span><a href="/auth.html?mode=login" id="n1">Sign in</a><a href="/auth.html?mode=signup" id="n2">Create account</a></header>
+<div class="auth"><div class="card"><h1 style="font-size:26px;text-align:center;margin-bottom:6px" id="ttl"></h1><p class="sub" style="text-align:center;margin-bottom:20px" id="sb"></p>
+<div class="tabs"><a href="/auth.html?mode=login" id="t1">Sign in</a><a href="/auth.html?mode=signup" id="t2">Create account</a></div>
+<div id="nmw"><label>Your name<input id="nm" maxlength="40" autocomplete="name"></label><label>I am a<select id="rl"><option>Student</option><option>Teacher</option><option>Professional</option></select></label></div>
+<label>Email<input id="em" type="email" autocomplete="email"></label><label>Password <small id="pwh"></small><input id="pw" type="password" maxlength="100" autocomplete="current-password"></label>
+<button class="btn" id="go" style="width:100%">Continue</button><p class="err" id="er" role="alert"></p><p style="text-align:center;margin:10px 0 0"><a href="/forgot.html" id="fg">Forgot your password?</a></p></div></div>
+<script src="/common.js"></script><script src="/deco.js"></script><script>
+const P=new URLSearchParams(location.search),signup=P.get('mode')==='signup',nx=P.get('next');
+const next=(nx&&nx.charAt(0)==='/'&&nx.charAt(1)!=='/'&&nx.indexOf('\\')<0)?nx:'/app.html';
+q('#ttl').textContent=signup?'Join Couchcall':'Welcome back';q('#sb').textContent=signup?'Create your account to host and join cozy meetings.':'Sign in to see your meetings.';
+q('#t'+(signup?2:1)).classList.add('on');q('#nmw').style.display=signup?'block':'none';q('#pwh').textContent=signup?'(at least 8 characters)':'';
+q('#pw').autocomplete=signup?'new-password':'current-password';q('#go').textContent=signup?'Create my account':'Sign in';
+['t1','t2','n1','n2'].forEach(i=>{const a=q('#'+i);if(nx)a.href+='&next='+encodeURIComponent(nx)});
+async function go(){q('#er').textContent='';q('#go').disabled=true;
+ try{await api(signup?'signup':'login',{name:q('#nm').value,role:q('#rl').value,email:q('#em').value,password:q('#pw').value});location.href=next}
+ catch(e){q('#er').textContent=e.message;q('#go').disabled=false}}
+q('#fg').style.display=signup?'none':'block';q('#go').onclick=go;q('#pw').onkeydown=e=>{if(e.key==='Enter')go()};
+api('me').then(()=>location.href=next).catch(()=>{});
+</script></body></html>
